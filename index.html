@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Card Duel</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <h1>E-Card Duel</h1>
+      <p>Jeu inspiré du principe Empereur / Citoyen / Esclave. 2 joueurs, chacun sur son écran.</p>
+    </section>
+
+    <section id="lobby" class="panel">
+      <h2>Connexion</h2>
+      <div class="grid">
+        <button id="createRoom">Créer une partie</button>
+        <div class="joinBox">
+          <input id="roomInput" placeholder="Code de la partie" maxlength="12" />
+          <button id="joinRoom">Rejoindre</button>
+        </div>
+      </div>
+      <p id="roomInfo" class="info"></p>
+      <p class="hint">Sur GitHub Pages ça marche avec Internet via PeerJS. Envoie le code à ton pote.</p>
+    </section>
+
+    <section id="game" class="panel hidden">
+      <div class="topbar">
+        <div>
+          <h2 id="status">En attente...</h2>
+          <p id="substatus"></p>
+        </div>
+        <button id="newRound">Nouvelle manche</button>
+      </div>
+
+      <div class="scoreboard">
+        <div><b>Toi</b><span id="myScore">0</span></div>
+        <div><b>Adversaire</b><span id="opScore">0</span></div>
+        <div><b>Manche</b><span id="roundNum">1</span></div>
+        <div><b>Ton rôle</b><span id="myRole">?</span></div>
+      </div>
+
+      <div class="battle">
+        <div class="slot">
+          <p>Ta carte</p>
+          <div id="myPlayed" class="played">?</div>
+        </div>
+        <div class="vs">VS</div>
+        <div class="slot">
+          <p>Carte adverse</p>
+          <div id="opPlayed" class="played">?</div>
+        </div>
+      </div>
+
+      <h3>Tes cartes</h3>
+      <div id="hand" class="hand"></div>
+
+      <details>
+        <summary>Règles rapides</summary>
+        <p>Empereur bat Citoyen. Citoyen bat Esclave. Esclave bat Empereur. Citoyen contre Citoyen = égalité, les cartes sont jetées et on continue.</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
